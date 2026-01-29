@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.3 БЕЗ УЧИТЕЛЯ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF3B7E;
+            --secondary: #00D4FF;
+            --accent: #9D4EDD;
+            --dark: #0A0A14;
+            --light: #F5F5FF;
+            --gray: #1E1E2E;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--secondary) 100%);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 59, 126, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(157, 78, 221, 0.08) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+        
+        .neon-text {
+            text-shadow: 
+                0 0 7px currentColor,
+                0 0 10px currentColor,
+                0 0 21px currentColor;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        /* HEADER */
+        header {
+            padding: 40px 0 80px;
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 3.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 12px rgba(255, 59, 126, 0.5));
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        .made-by {
+            background: var(--gradient);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .main-title {
+            text-align: center;
+            margin-top: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .main-title h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 5.5rem;
+            line-height: 1;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .main-title p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* НАВИГАЦИЯ */
+        nav {
+            backdrop-filter: blur(15px);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 15px 30px;
+            margin: 0 auto 40px;
+            max-width: 900px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--light);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid transparent;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--glass-border);
+            transform: translateY(-2px);
+        }
+        
+        nav ul li a.active {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 59, 126, 0.4);
+        }
+        
+        /* MAIN CONTENT */
+        main {
+            padding-bottom: 80px;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .section-title i {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        /* ПРАВИЛА */
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .rule-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 25px;
+            background: var(--glass);
+            border-radius: 20px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .rule-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .rule-number {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            min-width: 50px;
+        }
+        
+        /* КЛАССНАЯ ИНФОРМАЦИЯ */
+        .class-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .info-box {
+            background: var(--glass);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .info-box i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* ФУТЕР */
+        footer {
+            background: rgba(10, 10, 20, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 992px) {
+            .main-title h1 {
+                font-size: 4rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title h1 {
+                font-size: 3rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        /* АНИМАЦИИ */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+        
+        /* ФОН */
+        .bg-circles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.1;
+            animation: float 15s infinite linear;
+        }
+        
+        .circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+            animation-duration: 20s;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+        }
+        
+        .circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+            animation-duration: 18s;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+        }
+        
+        /* ЗАПРЕТ МАТА - ВЫДЕЛЕННЫЙ СТИЛЬ */
+        .no-swearing {
+            background: linear-gradient(135deg, #ff3b3b 0%, #ff6b6b 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 59, 59, 0.3);
+        }
+        
+        .no-swearing h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .no-swearing h3 i {
+            font-size: 2.5rem;
+        }
+        
+        /* СТИЛЬ ДЛЯ ПОДПИСИ */
+        .signature {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+        
+        .signature p {
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+        
+        .signature .name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-top: 10px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые элементы -->
+    <div class="bg-circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+    
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">5.3 БЕЗ УЧИТЕЛЯ</div>
+                </div>
+                
+                <div class="made-by">
+                    Сделано нашим классом
+                </div>
+            </div>
+            
+            <div class="main-title">
+                <h1 class="neon-text">БЕЗ УЧИТЕЛЯ</h1>
+                <p>Наше пространство. Наши правила. Наша атмосфера.</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Навигация -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#rules" class="active"><i class="fas fa-gavel"></i> Правила</a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i> О нас</a></li>
+                <li><a href="#values"><i class="fas fa-heart"></i> Ценности</a></li>
+                <li><a href="#memes"><i class="fas fa-laugh-squint"></i> Наш юмор</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Правила группы -->
+        <section id="rules">
+            <h2 class="section-title"><i class="fas fa-gavel"></i> ПРАВИЛА ГРУППЫ</h2>
+            
+            <!-- ВАЖНОЕ ПРАВИЛО - НЕ МАТЕРИТЬСЯ -->
+            <div class="no-swearing">
+                <h3><i class="fas fa-ban"></i> НИКАКОГО МАТА!</h3>
+                <p>В нашей группе запрещена нецензурная лексика. Мы уважаем друг друга и общаемся культурно. Мат — это неуважение к себе и окружающим. За нарушение — предупреждение, при повторном нарушении — удаление из группы.</p>
+            </div>
+            
+            <div class="rules-list">
+                <div class="rule-item floating" style="animation-delay: 0s;">
+                    <div class="rule-number">01</div>
+                    <div class="rule-content">
+                        <h3>Уважение к каждому</h3>
+                        <p>Мы уважаем мнение, личное пространство и особенности каждого участника группы. Никакого буллинга, обидных прозвищ и дискриминации.</p>
+                    </div>
+                </div>
+                
+                <div class="rule-item floating" style="animation-delay: 0.5s;">
+                    <div class="rule-number">02</div>
+                    <div class="rule-content">
+                        <h3>Конфиденциальность</h3>
+                        <p>Что происходит в группе — остается в группе. Не выносим личную информацию и внутренние шутки за пределы нашего круга.</p>
+                    </div>
+                </div>
+                
+                <div class="rule-item floating" style="animation-delay: 1s;">
+                    <div class="rule-number">03</div>
+                    <div class="rule-content">
+                        <h3>Взаимопомощь</h3>
+                        <p>Помогаем друг другу с учебой, делимся конспектами и объясняем сложные темы. Вместе мы сильнее!</p>
+                    </div>
+                </div>
+                
+                <div class="rule-item floating" style="animation-delay: 1.5s;">
+                    <div class="rule-number">04</div>
+                    <div class="rule-content">
+                        <h3>Никакого спама</h3>
+                        <p>Не засыпаем группу бесполезными сообщениями, голосовыми и гифками. Уважаем время друг друга.</p>
+                    </div>
+                </div>
+                
+                <div class="rule-item floating" style="animation-delay: 2s;">
+                    <div class="rule-number">05</div>
+                    <div class="rule-content">
+                        <h3>Ответственность за слова</h3>
+                        <p>Прежде чем отправить сообщение, думаем, как оно может быть воспринято. Конструктивная критика приветствуется, оскорбления — нет.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- О нас -->
+        <section id="about">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> О НАШЕЙ ГРУППЕ</h2>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <i class="fas fa-users card-icon"></i>
+                    <h3>Кто мы?</h3>
+                    <p>Мы — класс 5.3, самая сплоченная и креативная группа в школе. Объединились, чтобы поддерживать друг друга в учебе и не только.</p>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-rocket card-icon"></i>
+                    <h3>Наша миссия</h3>
+                    <p>Создать пространство, где можно быть собой, развиваться, дружить и вместе достигать успехов в учебе и жизни.</p>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-brain card-icon"></i>
+                    <h3>Философия</h3>
+                    <p>"Без учителя" не означает без дисциплины. Это значит — умение самоорганизации, взаимопомощи и ответственной свободы.</p>
+                </div>
+            </div>
+            
+            <!-- Подпись - чтобы все знали, что сайт сделал ты -->
+            <div class="signature">
+                <p>Этот сайт создан специально для нашего класса</p>
+                <p class="name">[ТВОЁ ИМЯ] из 5.3</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">Потому что мы самые крутые!</p>
+            </div>
+        </section>
+        
+        <!-- Ценности -->
+        <section id="values">
+            <h2 class="section-title"><i class="fas fa-heart"></i> НАШИ ЦЕННОСТИ</h2>
+            
+            <div class="class-info">
+                <div class="info-box">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Дружба</h3>
+                    <p>Мы ценим настоящие дружеские отношения и поддержку в любой ситуации.</p>
+                </div>
+                
+                <div class="info-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Креативность</h3>
+                    <p>Нестандартное мышление и творческий подход ко всему — наша суперсила.</p>
+                </div>
+                
+                <div class="info-box">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Успех</h3>
+                    <p>Стремимся к лучшим результатам в учебе, спорте и внеклассной деятельности.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Мемы и юмор -->
+        <section id="memes">
+            <h2 class="section-title"><i class="fas fa-laugh-squint"></i> НАШ ЮМОР</h2>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <i class="fas fa-photo-video card-icon"></i>
+                    <h3>Внутренние шутки</h3>
+                    <p>У нас есть свои мемы и шутки, которые поймет только наш класс. Это то, что делает нас уникальными!</p>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-theater-masks card-icon"></i>
+                    <h3>Классные истории</h3>
+                    <p>У каждого из нас есть смешные истории из школьной жизни, которые мы иногда вспоминаем.</p>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-comment-dots card-icon"></i>
+                    <h3>Без обид</h3>
+                    <p>Все шутки добрые и без перехода на личности. Юмор объединяет, а не разъединяет!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-text" style="font-size: 2rem;">5.3 БЕЗ УЧИТЕЛЯ</div>
+                    <p style="margin-top: 10px; opacity: 0.7;">Сайт создан для нашего класса</p>
+                </div>
+                
+                <div class="class-info-footer">
+                    <p><i class="fas fa-school" style="margin-right: 10px;"></i> Класс: 5.3</p>
+                    <p><i class="fas fa-user-friends" style="margin-right: 10px;"></i> Лучший класс в школе</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Группа 5.3 "Без учителя". Сделано с заботой о нашем классе.</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">Только для внутреннего использования</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Плавная прокрутка по якорям
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+                
+                // Обновляем активную ссылку
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Эффект при скролле
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.backdropFilter = 'blur(20px)';
+                nav.style.background = 'rgba(30, 30, 46, 0.7)';
+            } else {
+                nav.style.backdropFilter = 'blur(15px)';
+                nav.style.background = 'var(--glass)';
+            }
+        });
+        
+        // Случайные плавающие круги на фоне
+        function createFloatingCircle() {
+            const circle = document.createElement('div');
+            circle.classList.add('circle');
+            
+            const size = Math.random() * 100 + 50;
+            circle.style.width = `${size}px`;
+            circle.style.height = `${size}px`;
+            
+            const colors = ['#FF3B7E', '#00D4FF', '#9D4EDD'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            circle.style.background = `radial-gradient(circle, ${color} 0%, transparent 70%)`;
+            
+            circle.style.left = `${Math.random() * 100}%`;
+            circle.style.top = `${Math.random() * 100}%`;
+            
+            circle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+            circle.style.animationDelay = `${Math.random() * 5}s`;
+            
+            document.querySelector('.bg-circles').appendChild(circle);
+            
+            // Удаляем круг через некоторое время
+            setTimeout(() => {
+                circle.remove();
+            }, 30000);
+        }
+        
+        // Создаем начальные круги
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createFloatingCircle, i * 1000);
+        }
+        
+        // Продолжаем создавать круги
+        setInterval(createFloatingCircle, 3000);
+        
+        // Эффект для карточек при наведении
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.03)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Динамическое обновление года в футере
+        document.querySelector('.copyright p').innerHTML = `© ${new Date().getFullYear()} Группа 5.3 "Без учителя". Сделано с заботой о нашем классе.`;
+        
+        // Заменяем [ТВОЁ ИМЯ] на реальное имя (измени здесь)
+        document.querySelector('.signature .name').textContent = "В приложении MAX";
+    </script>
+</body>
+</html>
